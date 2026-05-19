@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Grace Church - Community & Prayer",
-  description: "Join our community to grow in faith and share in prayer.",
+  title: "FaithBuilder - Gamified Christian Growth",
+  description: "Level up your faith through daily tasks and community support.",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-background`}
       >
         <Navbar />
         <main className="flex-grow">

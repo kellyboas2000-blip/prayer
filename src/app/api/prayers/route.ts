@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { updateProgress } from '@/lib/storage';
 
 // Mock database
 let prayers = [
@@ -21,11 +22,19 @@ export async function POST(request: Request) {
     amens: 0,
   };
   prayers = [newPrayer, ...prayers];
+
+  // Award XP for posting a prayer
+  updateProgress(10);
+
   return NextResponse.json(newPrayer);
 }
 
 export async function PATCH(request: Request) {
   const { id } = await request.json();
   prayers = prayers.map(p => p.id === id ? { ...p, amens: p.amens + 1 } : p);
+
+  // Award XP for support (Amen)
+  updateProgress(2);
+
   return NextResponse.json({ success: true });
 }

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import PrayerForm from './_components/PrayerForm';
-import { Heart } from 'lucide-react';
+import { Heart, Zap } from 'lucide-react';
 
 interface Prayer {
   id: number;
@@ -51,56 +51,55 @@ export default function PrayerWall() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">Prayer Wall</h1>
-        <p className="text-xl text-foreground/70 max-w-2xl mx-auto">
-          &quot;For where two or three are gathered in my name, there am I among them.&quot; - Matthew 18:20
-        </p>
+    <div className="p-4 md:p-8 space-y-8 max-w-2xl mx-auto pb-24 md:pb-8">
+      <div className="space-y-1">
+        <h1 className="text-3xl font-black text-foreground uppercase tracking-tighter">Prayer Wall</h1>
+        <p className="text-foreground/60 text-sm font-bold italic">&quot;Gathered in His name&quot; - Matthew 18:20</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <div className="lg:col-span-1">
-          <div className="sticky top-24">
-            <PrayerForm onSuccess={fetchPrayers} />
+      <PrayerForm onSuccess={fetchPrayers} />
+
+      <div className="space-y-6">
+        <h2 className="text-xl font-black uppercase tracking-tighter flex items-center gap-2">
+          Recent Requests
+          <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">
+            {prayers.length}
+          </span>
+        </h2>
+
+        {loading ? (
+          <div className="space-y-4">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="h-32 bg-muted rounded-[2rem] animate-pulse" />
+            ))}
           </div>
-        </div>
-
-        <div className="lg:col-span-2 space-y-6">
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-            Recent Requests
-            <span className="text-sm font-normal bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-              {prayers.length}
-            </span>
-          </h2>
-
-          {loading ? (
-            <div className="space-y-4">
-              {[1, 2, 3].map(i => (
-                <div key={i} className="h-32 bg-muted/50 rounded-xl animate-pulse" />
-              ))}
-            </div>
-          ) : (
-            prayers.map((prayer) => (
-              <div key={prayer.id} className="bg-white p-6 rounded-xl border border-muted shadow-sm hover:border-primary/20 transition-all">
-                <div className="flex justify-between items-start mb-4">
+        ) : (
+          <div className="space-y-4">
+            {prayers.map((prayer) => (
+              <div key={prayer.id} className="bg-white p-6 rounded-[2rem] border-2 border-border shadow-sm hover:border-primary/20 transition-all space-y-4">
+                <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="font-bold text-lg">{prayer.name}</h4>
-                    <p className="text-xs text-foreground/50">{prayer.date}</p>
+                    <h4 className="font-black uppercase tracking-tight text-primary">{prayer.name}</h4>
+                    <p className="text-[10px] font-black uppercase text-foreground/30 tracking-widest">{prayer.date}</p>
                   </div>
                   <button
                     onClick={() => handleAmen(prayer.id)}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 text-primary hover:bg-primary/10 transition-colors group"
+                    className="flex flex-col items-center gap-1 group"
                   >
-                    <Heart className="w-4 h-4 group-active:scale-125 transition-transform" />
-                    <span className="font-semibold text-sm">Amen ({prayer.amens})</span>
+                    <div className="bg-primary/5 p-3 rounded-2xl group-active:scale-90 transition-all group-hover:bg-primary/10">
+                      <Heart className={`w-5 h-5 ${prayer.amens > 0 ? 'fill-primary text-primary' : 'text-primary/40'}`} />
+                    </div>
+                    <span className="text-[10px] font-black text-primary uppercase">Amen ({prayer.amens})</span>
+                    <div className="flex items-center gap-0.5 text-[8px] font-black text-accent uppercase tracking-tighter">
+                      <Zap className="w-2 h-2 fill-accent" /> +2 XP
+                    </div>
                   </button>
                 </div>
-                <p className="text-foreground/80 leading-relaxed italic">&quot;{prayer.request}&quot;</p>
+                <p className="text-sm font-bold text-foreground/70 leading-relaxed italic">&quot;{prayer.request}&quot;</p>
               </div>
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
